@@ -12,6 +12,8 @@ features, scores the file with a random forest, and shows the verdict together w
 
 | File | Purpose |
 |---|---|
+| `mb_download.py` | Downloads recent PDF samples from MalwareBazaar as password-protected ZIPs (never extracts them). Needs a free abuse.ch Auth-Key, passed with `--auth-key` or the `MB_AUTH_KEY` environment variable; no key is stored in the code |
+| `make_groups.py` | Writes `groups.csv` (`sha256,group`) from folders given as `GROUP=FOLDER` |
 | `pdf_analyzer.py`, `config.json` | Static analyzer (v2.2): raw bytes, cross-reference structure, every object, reference graph and trigger-to-payload chains, content (scripts, links, QR codes, text, images). Writes `features.csv` and one JSON report per file |
 | `train_model.py` | Trains and evaluates logistic regression, decision tree and random forest (locked 80/20 split, seed 42) |
 | `cv_by_group.py` | Out-of-fold evaluation by group (old vs recent files) |
@@ -48,6 +50,10 @@ Neither is used by the scanner.
 ## Use
 
 ```bash
+# 0. (optional) download recent samples as encrypted ZIPs, then extract them ONLY in the isolated VM with the network off
+python mb_download.py --out incoming_recent --max 600     # key from the MB_AUTH_KEY environment variable
+python make_groups.py --out groups.csv recent=<folder_malicious> recent=<folder_clean>
+
 # 1. analyze a folder of PDFs (add --label malicious / clean to build training data)
 python pdf_analyzer.py <folder> -o analysis_out --label clean --features-file features.csv
 
