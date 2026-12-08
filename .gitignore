@@ -1,0 +1,18 @@
+# never publish samples, raw results or per-file lookup results
+*.pdf
+*.zip
+analysis_out/
+rep_out/
+scan_out/
+scan_ui_results/
+lab*/
+cv_*/
+risk_*/
+lists/
+samples/
+malicious*/
+clean*/
+vt_*.csv
+__pycache__/
+*.pyc
+pdf_env/

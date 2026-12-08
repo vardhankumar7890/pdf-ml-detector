@@ -1,0 +1,8 @@
+pikepdf==10.13.0
+PyMuPDF==1.28.2
+opencv-python-headless==5.1.0.95
+jsbeautifier==2.0.3
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.4
+joblib==1.6.0
